@@ -320,7 +320,7 @@ process ANNOTATE_BED {
   """
   
   echo "annotate bed file"
-  bedtools intersect -a ${bed} -b ${params.gtf} -wa -wb > ${sample}.annotated.bed
+  bedtools intersect -a ${bed} -b ${params.gtf} -wa -wb -s > ${sample}.annotated.bed
   cut -f1,2,3,4,5,6,9,15 ${sample}.annotated.bed > ${sample}.annotated.filtered.bed
   awk -F'\\t' 'BEGIN {OFS=FS} {match(\$8, /gene_id "([^"]+)";/, Geneid); match(\$8, /gene_name "([^"]+)";/, Genename); print \$1, \$2, \$3, \$4, \$5, \$6, \$7, Geneid[1], Genename[1]}' ${sample}.annotated.filtered.bed > ${sample}_annotated_final.bed
 
